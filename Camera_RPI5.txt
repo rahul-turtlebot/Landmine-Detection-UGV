@@ -1,0 +1,31 @@
+>Turn ON Raspberry Pi and Test
+
+>Run:
+
+rpicam-hello
+
+-If working → preview opens.
+
+>Ubuntu Users (Very Important)
+
+-Since you are using Ubuntu:
+
+sudo apt update
+sudo apt install linux-modules-extra-raspi
+sudo reboot
+
+-This step is required for Pi 5 cameras.
+
+>Verify Camera Detection
+
+vcgencmd get_camera
+
+-Expected:
+
+supported=1 detected=1
+
+>Start Streaming for WSL
+
+-Once detected:
+
+rpicam-vid -t 0 --codec mjpeg --listen --nopreview -o tcp://0.0.0.0:8888

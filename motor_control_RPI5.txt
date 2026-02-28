@@ -1,0 +1,63 @@
+Raspberry Pi Keyboard Control (Best Version)
+
+This version uses Linux terminal input (very stable).
+
+-Create file:
+
+nano keyboard_robot.py
+
+-Paste:
+
+import serial
+import sys
+import termios
+import tty
+import time
+
+# Change port if needed
+arduino = serial.Serial('/dev/ttyACM0', 9600)
+time.sleep(2)
+
+print("Robot Keyboard Control")
+print("W=Forward S=Backward A=Left D=Right")
+print("Q=Stop  X=Exit")
+
+def get_key():
+    fd = sys.stdin.fileno()
+    old = termios.tcgetattr(fd)
+    try:
+        tty.setraw(fd)
+        key = sys.stdin.read(1)
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+    return key
+
+while True:
+    key = get_key().upper()
+
+    if key == 'X':
+        print("Exiting...")
+        break
+
+    if key in ['W', 'S', 'A', 'D', 'Q']:
+        arduino.write(key.encode())
+
+    time.sleep(0.05)
+
+-Save → CTRL + X, Y, Enter
+
+-Run:
+
+python3 keyboard_robot.py
+
+
+>Important Troubleshooting
+-Check Arduino port
+
+-Run:
+
+ls /dev/tty*
+
+-Usually:
+
+/dev/ttyACM0

@@ -1,0 +1,37 @@
+>Install serial library on Raspberry Pi:
+
+sudo apt install python3-serial
+
+>Python program on Raspberry Pi
+
+-Create a file:
+
+nano metal_read.py
+
+-Paste this:
+
+import serial
+
+# Change this if your port is different
+ser = serial.Serial('/dev/ttyACM0', 9600)
+
+print("Waiting for metal detection...")
+
+while True:
+    data = ser.readline().decode().strip()
+    if data:
+        print(data)
+
+-Save and exit:
+
+Ctrl+o -> enter -> Ctrl+x
+
+>Run the program
+
+python3 metal_read.py
+
+>Output on Raspberry Pi terminal
+
+Waiting for metal detection...
+Metal detected!
+Metal detected!

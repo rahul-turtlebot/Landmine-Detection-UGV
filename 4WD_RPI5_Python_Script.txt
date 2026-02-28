@@ -1,0 +1,50 @@
+import serial
+import sys
+import termios
+import tty
+import time
+
+arduino = serial.Serial('/dev/ttyUSB0', 9600)
+time.sleep(2)
+
+print("Robot Keyboard Control")
+print("W=Forward S=Backward A=Left D=Right")
+print("Q=Stop (program continues)  E=Exit program")
+
+def get_key():
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+    try:
+        tty.setraw(fd)
+        key = sys.stdin.read(1)
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+    return key
+
+while True:
+    key = get_key().lower()   # make lowercase always
+
+    if key == 'w':
+        arduino.write(b'W')
+        print("Forward")
+
+    elif key == 's':
+        arduino.write(b'S')
+        print("Backward")
+
+    elif key == 'a':
+        arduino.write(b'A')
+        print("Left")
+
+    elif key == 'd':
+        arduino.write(b'D')
+        print("Right")
+
+    elif key == 'q':
+        arduino.write(b'Q')
+        print("STOP (Program still running)")
+
+    elif key == 'e':
+        arduino.write(b'Q')
+        print("EXIT PROGRAM")
+        break

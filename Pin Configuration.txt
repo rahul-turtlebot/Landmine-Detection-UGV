@@ -1,0 +1,15 @@
+L298N to Arduino Pin Configuration:
+
+L298N Pin	Arduino Pin
+
+IN1	8
+IN2	9
+IN3	10
+IN4	11
+ENA	5 (PWM)
+ENB	6 (PWM)
+GND	GND
+12V	Battery +
+5V	Arduino 5V (if jumper removed)
+
+Use Arduino Uno Cable to connect Arduino Uno Board with Raspberry Pi 5.
